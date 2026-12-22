@@ -1,0 +1,24 @@
+{
+ "id": "Curseur_2026_66765",
+ "titre": "Almageste — 66 764 étoiles",
+ "date": "2026-12-22",
+ "palette": "galaxie",
+ "medias": 66777,
+ "types": [
+  "images",
+  "icônes",
+  "curseurs",
+  "planches",
+  "audio",
+  "musique"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "noyau de comète dans une chevelure lumineuse de 28 px, coiffé des six aigrettes d'un télescope spatial",
+  "centre": "étoile laiteuse de 5 px cernée de nuit #07051a, au croisement des aigrettes, posée sur le point visé exact",
+  "couleur": "la chevelure et les deux queues prennent les trois couleurs réelles de l'icône survolée",
+  "trainee": "deux queues de comète : l'une droite, poussée à l'opposé de la cible cliquable la plus proche (son soleil), l'autre courbée le long du chemin (canvas, 140 grains au plus)",
+  "survol": "une orbite elliptique s'ouvre autour de l'étoile et une planète la parcourt + étiquette « ✦ Regarder · nom · classe · magnitude »",
+  "clic": "supernova : anneau de choc et 8 à 14 rayons + onde gravitationnelle dans le shader"
+ }
+}
