@@ -197,7 +197,7 @@ _site/
   site.js               socle : barre, console, thèmes, recherche, fenêtres, curseur
   effets.js             ciel, visionneuse, recherche de l'accueil, spectacle, veille
   lumiere.js            fond lumineux
-  astrographe.js        chargé seulement par la page de l'astrographe
+  astrographe.js, .css  chargés seulement par la page de l'astrographe
   musique.html          fenêtre du lecteur (générée)
   lecteur.js            commandes du lecteur
   platine.js            affichage du lecteur
@@ -258,17 +258,17 @@ Résultats du 22 décembre 2026, avec Chrome sans fenêtre visible, sur la machi
 |---|---|
 | `socle` | 44 sur 44 |
 | `modules` | 25 sur 25 |
-| `retouches` | 16 sur 16 |
+| `retouches` | 36 sur 36 |
 | `reduit` | 2 sur 2 |
-| `contraste` | 2 sur 2 : 51 985 textes mesurés, aucun sous 4,5:1 (3:1 pour les grands textes et les icônes) |
+| `contraste` | 2 sur 2 : 52 010 textes mesurés, aucun sous 4,5:1 (3:1 pour les grands textes et les icônes) |
 | `optique` | 2 sur 2 : 23 430 mesures sur les pixels, la plus basse à 4,93:1 |
-| `perf` | 8 sur 8 : affichage principal en 0,32 s au plus, réponse à un clic en 96 ms au plus |
+| `perf` | 8 sur 8 : affichage principal en 0,33 s au plus, réponse à un clic en 96 à 112 ms au plus selon le passage |
 | `a11y` | 5 sur 5 |
 | `horsligne` | 3 sur 3 (échantillon de pages) |
 | `capacites` | 70 sur 70, dont 69 avec toutes les capacités coupées |
-| `verifier_liens.py` | 1 369 pages, 264 843 références, aucune erreur, aucune page orpheline |
+| `verifier_liens.py` | 1 369 pages, 264 850 références, aucune erreur, aucune page orpheline |
 
-La réponse de 96 ms concerne l'ouverture du spectacle, proche de la limite fixée à 100 ms. La toute première ouverture d'une fenêtre est plus lente (jusqu'à 0,34 s dans un profil Chrome neuf).
+La réponse la plus lente est l'ouverture du spectacle : 96 ms, parfois 112, autour de la limite fixée à 100 ms. La toute première ouverture d'une fenêtre est plus lente (jusqu'à 0,34 s dans un profil Chrome neuf).
 
 ### Lancer les tests en local
 

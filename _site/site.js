@@ -71,10 +71,11 @@ function trouver(q, max) {
   if (!CIEL.pret) return []; var qn = sansAccent(q).replace(/[()]/g, " ").replace(/\s+/g, " ").trim(), num = /^(?:n°\s*)?(\d{1,6})$/.exec(qn), hex = /^#?([0-9a-f]{6})$/.exec(qn), out = [], k;
   if (hex && (qn.charAt(0) === "#" || !num)) return parCouleur(hex[1], null, max);
   if (num && icone(num[1] - 1)) out.push(num[1] - 1);
-  var mots = qn.split(/\s+/).filter(Boolean), debut = [], reste = [];
+  var mots = qn.split(/\s+/).filter(Boolean), exact = [], debut = [], reste = [];
   if (!mots.length) return out;
-  for (k = 0; k < N; k++) { var t = CIEL.bas[k], ok = true; for (var j = 0; j < mots.length && ok; j++) ok = t.indexOf(mots[j]) >= 0; if (ok && k !== out[0]) (t.indexOf(qn) === 0 ? debut : reste).push(k); }
-  out = out.concat(debut, reste);
+  var tt = CIEL.titres = CIEL.titres || CIEL.noms.map(function (f) { return sansAccent(titre(f)).replace(/[()]/g, ""); });
+  for (k = 0; k < N; k++) { var t = CIEL.bas[k], ok = true; for (var j = 0; j < mots.length && ok; j++) ok = t.indexOf(mots[j]) >= 0; if (ok && k !== out[0]) (tt[k] === qn ? exact : t.indexOf(qn) === 0 ? debut : reste).push(k); }
+  out = out.concat(exact, debut, reste);
   if (!out.length && mots.every(function (m) { return m.length >= 4; })) for (k = 0; k < N && out.length < 200; k++) { var w = CIEL.bas[k].split(" "); if (mots.every(function (m) { return w.some(function (x) { return Math.abs(x.length - m.length) < 2 && damerau1(m, x); }); })) out.push(k); }
   if (!debut.length && !reste.length && !num) out.sort(function (a, b) { return CIEL.bas[a].length - CIEL.bas[b].length || a - b; }); // faute de frappe : le nom le plus court d'abord
   return max ? out.slice(0, max) : out;
@@ -159,7 +160,8 @@ function message(txt) {
 /* Thèmes (palettes et graines × jour / nuit / auto) */
 function ambianceActive() { return [H.getAttribute("data-ambiance") || A.defaut, H.getAttribute("data-mode-choisi") || "auto"]; }
 function changerAmbiance(slug, mode, x, y, memoriser) {
-  if (memoriser !== false) { if (lire("cameleon") !== "1" || slug !== ambianceActive()[0]) ecrire("ambiance", slug); ecrire("mode", mode); } // caméléon : changer la clarté n'enregistre pas le thème de la galerie
+  if (memoriser !== false) { if (slug) ecrire("ambiance", slug); ecrire("mode", mode); }
+  slug = slug || ambianceActive()[0]; // clarté seule : thème choisi gardé
   var faire = function () { window.appliquerAmbiance(slug, mode); majRoue(); D.dispatchEvent(new CustomEvent("ambiance")); };
   if (reduit() || !D.startViewTransition) { faire(); return; }
   H.style.setProperty("--vtx", (x == null ? innerWidth / 2 : x) + "px"); H.style.setProperty("--vty", (y == null ? innerHeight / 2 : y) + "px");
@@ -224,7 +226,12 @@ function fenetre(page, nom, dimensions) {
 }
 function etatMusique() {
   var v = null; try { v = JSON.parse(lire("piste") || "null"); } catch (e) { v = null; }
-  if (lire("lecture") === "1" && !(v && Date.now() - v.at < 15000)) ecrire("lecture", "0"); // lecteur disparu sans prévenir : il publie toutes les 5 s
+  clearTimeout(etatMusique.t);
+  if (lire("lecture") === "1") { // un lecteur vivant publie toutes les 5 s
+    var reste = v ? 15000 - Math.abs(Date.now() - v.at) : 0;
+    if (reste > 0) etatMusique.t = setTimeout(etatMusique, reste + 100);
+    else { ecrire("lecture", "0"); if (lire("lecture") === "0") dispatchEvent(new StorageEvent("storage", { key: "lecture" })); }
+  }
   H.classList.toggle("musique-en-cours", lire("lecture") === "1");
 }
 
@@ -308,7 +315,7 @@ function dialogue(id, titreId, html, classe) {
   d.addEventListener("close", function () {
     remonterCurseur(); var o = d._origine; d._origine = null;
     if (d._bouton) d._bouton.setAttribute("aria-expanded", "false");
-    var rendre = function () { if (o && o.isConnected && o.focus) o.focus({ preventScroll: true }); }; rendre();
+    var rendre = d._rendre = function () { if (o && o.isConnected && o.focus) o.focus({ preventScroll: true }); }; rendre();
     if (D.fullscreenElement) D.addEventListener("fullscreenchange", rendre, { once: true }); // en plein écran le reste de la page est inerte : focus rendu à la sortie
     d.dispatchEvent(new CustomEvent("ferme"));
   });
@@ -359,7 +366,7 @@ function construireRoue() {
   roue.addEventListener("click", function (e) {
     var o = e.target.closest(".orbe"), m = e.target.closest(".segment button");
     if (o) { var r = o.getBoundingClientRect(), s = o.getAttribute("data-amb"); changerAmbiance(s, ambianceActive()[1], r.left + r.width / 2, r.top + r.height / 2); toast("Thème «\xa0" + A.l[s].n + "\xa0»", A.l[s].g[0]); return; }
-    if (m) { var rm = m.getBoundingClientRect(); changerAmbiance(ambianceActive()[0], m.getAttribute("data-mode"), rm.left + rm.width / 2, rm.top + rm.height / 2); return; }
+    if (m) { var rm = m.getBoundingClientRect(); changerAmbiance(null, m.getAttribute("data-mode"), rm.left + rm.width / 2, rm.top + rm.height / 2); return; }
     if (e.target.closest("#roue-cameleon")) { basculerCameleon(); return; }
     if (e.target.closest("#roue-hasard")) { var h2 = A.ordre[Math.floor(Math.random() * A.ordre.length)]; changerAmbiance(h2, ambianceActive()[1]); roue.querySelector(".orbe[data-amb=\"" + h2 + "\"]").focus(); }
   });
@@ -433,7 +440,7 @@ function ouvrirGalaxie(depuis) {
 var cs = null, csSel = 0, csRes = [];
 function aller(page) { naviguer(new URL(R + page, location.href).href, couleurDe(), innerWidth / 2, innerHeight / 2); }
 function commandes() { // faire : une fonction, ou la page où aller
-  function clarte(m) { return function () { changerAmbiance(ambianceActive()[0], m); }; }
+  function clarte(m) { return function () { changerAmbiance(null, m); }; }
   var c = [
     ["☾", "nuit", "Passer en nuit", clarte("nuit")],
     ["☀", "jour", "Passer en jour", clarte("jour")],
@@ -474,7 +481,7 @@ function score(q, t) { // → [score, positions] ; sous-chaîne > sous-séquence
   if (i >= 0) { var p = []; for (var k = 0; k < q.length; k++) p.push(i + k); return [1000 - i * 2 + (i === 0 || t[i - 1] === " " ? 200 : 0) - t.length * 0.5, p]; }
   var pos = [], j = 0, s = 0, suite = 0;
   for (var c = 0; c < t.length && j < q.length; c++) if (t[c] === q[j]) { pos.push(c); suite = pos.length > 1 && pos[pos.length - 2] === c - 1 ? suite + 1 : 0; s += 10 + suite * 8 + (c === 0 || t[c - 1] === " " ? 12 : 0); j++; }
-  return j === q.length ? [s - t.length * 0.5, pos] : null;
+  s -= t.length * 0.5; return j === q.length ? [s < 900 ? s : 1000 - 90000 / s, pos] : null; // lâche : sous 1000
 }
 console.assert(score("pluie", "pluie et orage")[0] > score("plie", "pluie et orage")[0], "site.js : score");
 function historique() { try { return JSON.parse(lire("console") || "[]"); } catch (e) { return []; } }
@@ -488,9 +495,9 @@ function chercher(q) {
   }
   var qn = sansAccent(q.trim()), l = trouver(q, 40);
   if (/^#[0-9a-f]{6}$/.test(qn)) return l.map(function (k) { return { o: icone(k), pos: [] }; });
-  CMDS.forEach(function (c) { var s = score(qn, sansAccent(c.cle)); if (s && (s[0] > 900 || qn.length < 4)) res.push({ o: c, pos: [], s: s[0] + 400 }); });
+  CMDS.forEach(function (c) { var s = score(qn, sansAccent(c.cle)); if (s && (s[0] > 900 || qn.length < 4)) res.push({ o: c, pos: [], s: s[0] + ([qn, qn + "s"].indexOf(sansAccent(c.cle)) >= 0 ? 2000 : 400) }); });
   MUSIQUES.forEach(function (m) { var s = score(qn, sansAccent(m.nom)); if (s && s[0] > 900) res.push({ o: m, pos: s[1], s: s[0] + 200 }); });
-  l.forEach(function (k, r) { var i = icone(k), p = i.nom.toLowerCase().indexOf(qn), pos = []; for (var j = 0; p >= 0 && j < qn.length; j++) pos.push(p + j); res.push({ o: i, pos: pos, s: String(i.num) === qn ? 5000 : 1300 - r }); });
+  l.forEach(function (k, r) { var i = icone(k), p = i.nom.toLowerCase().indexOf(qn), pos = []; for (var j = 0; p >= 0 && j < qn.length; j++) pos.push(p + j); res.push({ o: i, pos: pos, s: String(i.num) === qn ? 5000 : (sansAccent(i.nom) === qn ? 2500 : 1300) - r }); });
   res.sort(function (a, b) { return b.s - a.s; });
   return res.slice(0, 40);
 }

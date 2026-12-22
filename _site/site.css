@@ -353,14 +353,6 @@ html body .puce:hover { border-color: var(--accent1); color: var(--accent1); }
 .rapport div { padding: .45rem .7rem; border-radius: 8px; background: var(--fond); border: 1px solid var(--bordure); }
 .rapport dt { font: 500 .82rem var(--ui); color: var(--texte); } .rapport dd { margin: 0; font: 700 1rem var(--mono); color: var(--accent1); overflow-wrap: anywhere; }
 
-/* Module signature : l'astrographe */
-.as-atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 1.2rem; align-items: start; }
-.as-plaque { position: relative; display: grid; place-items: center; min-height: 320px; padding: 14px; border-radius: 26px; background: var(--espace); border: 1px solid var(--accent1); overflow: hidden; } .as-plaque.depose { outline: 4px dashed var(--feu); outline-offset: -12px; }
-#as-toile { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: 14px; }
-.as-attente { position: absolute; margin: 0; padding: .4rem .9rem; border-radius: 999px; font: 600 1rem var(--mono); color: var(--blanc); background: var(--nuit); }
-.as-reglages { display: grid; gap: 1rem; } .as-large { display: flex; flex-wrap: wrap; } .as-large input { flex: 1 1 100% !important; width: 100%; }
-.as-fichier { position: relative; overflow: hidden; } .as-fichier input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .as-fichier:focus-within { outline: 3px solid var(--accent1); outline-offset: 3px; }
-.as-bilan { margin: 0; min-height: 3em; font: 600 .92rem var(--mono); color: var(--texte); } .as-aide { margin: 0; font: 500 .92rem var(--ui); color: var(--texte); }
 
 /* 10. Carte des parentés : même scène que l'accueil */
 .carte-liste summary { cursor: pointer; font: 700 1rem var(--ui); color: var(--texte); }
@@ -518,7 +510,7 @@ html body dialog.spectacle { width: 100vw; height: 100vh; max-width: none; max-h
 .sp-orbites { position: absolute; left: 50%; top: 45%; width: 0; height: 0; animation: orbite 60s linear infinite; }
 .sp-orbites i { position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; transform: rotate(calc(var(--n) * 40deg)) translateX(min(38vh, 40vw)) rotate(calc(var(--n) * -40deg)); } .sp-orbites img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px #fff); animation: orbite 60s linear infinite reverse; }
 @keyframes kenburns { from { transform: scale(.94); } to { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.08); } }
-.sp-legende { position: absolute; left: 24px; bottom: 24px; max-width: min(640px, calc(100vw - 330px)); padding: .8rem 1.1rem; border-radius: 12px; color: var(--blanc); background: rgba(7, 5, 26, .88); border: 1px solid rgba(248, 242, 255, .4); }
+.sp-legende { position: absolute; left: 24px; bottom: 24px; max-width: min(640px, calc(100vw - 58px - 17rem)); padding: .8rem 1.1rem; border-radius: 12px; color: var(--blanc); background: rgba(7, 5, 26, .88); border: 1px solid rgba(248, 242, 255, .4); }
 .sp-legende h2 { margin: 0; font: 600 1.5rem var(--titre); color: var(--blanc); overflow-wrap: anywhere; }
 .sp-legende p { margin: .2rem 0 0; font: 600 .85rem var(--mono); color: var(--blanc); }
 .sp-commandes { position: absolute; right: 24px; bottom: 24px; display: flex; gap: .4rem; }
@@ -591,7 +583,7 @@ html.js-revele .revele { transition: translate .9s var(--doux), scale .9s var(--
 }
 
 /* 22. Responsive */
-@media (max-width: 1000px) { .vs-boite, .as-atelier { grid-template-columns: minmax(0, 1fr); } .vs-figure { min-height: 260px; } .lettres { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); } .spectre-classes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .vs-boite { grid-template-columns: minmax(0, 1fr); } .vs-figure { min-height: 260px; } .lettres { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); } .spectre-classes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "puits" "texte" "chiffres"; text-align: center; } .puits { justify-self: center; width: min(86vw, 420px); } .sous-titre { margin-inline: auto; } .hero-texte .actions { justify-content: center; } html body .hero .titre-cinetique { font-size: clamp(2.9rem, 15.4vw, 6rem); } .jour-carte { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) {
   main { padding: 0 12px; }

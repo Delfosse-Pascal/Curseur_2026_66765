@@ -1,0 +1,9 @@
+/* Module signature : l'astrographe (chargé par sa seule page, après site.css) */
+.as-atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 1.2rem; align-items: start; }
+.as-plaque { position: relative; display: grid; place-items: center; min-height: 320px; padding: 14px; border-radius: 26px; background: var(--espace); border: 1px solid var(--accent1); overflow: hidden; } .as-plaque.depose { outline: 4px dashed var(--feu); outline-offset: -12px; }
+#as-toile { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: 14px; }
+.as-attente { position: absolute; margin: 0; padding: .4rem .9rem; border-radius: 999px; font: 600 1rem var(--mono); color: var(--blanc); background: var(--nuit); }
+.as-reglages { display: grid; gap: 1rem; } .as-large { display: flex; flex-wrap: wrap; } .as-large input { flex: 1 1 100% !important; width: 100%; }
+.as-fichier { position: relative; overflow: hidden; } .as-fichier input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .as-fichier:focus-within { outline: 3px solid var(--accent1); outline-offset: 3px; }
+.as-bilan { margin: 0; min-height: 3em; font: 600 .92rem var(--mono); color: var(--texte); } .as-aide { margin: 0; font: 500 .92rem var(--ui); color: var(--texte); }
+@media (max-width: 1000px) { .as-atelier { grid-template-columns: minmax(0, 1fr); } }

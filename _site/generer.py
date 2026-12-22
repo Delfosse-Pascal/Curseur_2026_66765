@@ -700,7 +700,7 @@ def page_astrographe():
 </section>
 </main>"""
     ecrire(os.path.join(PAGES, "astrographe.html"), page("L’astrographe · Almageste", "Refaire une photo ou un mot avec 4 096 icônes, et l’exporter en PNG.", R, B, corps, ' data-page="astrographe"', classe="page-astrographe",
-                                                         scripts=f'<script src="{R}_site/astrographe.js" defer></script>\n'))
+                                                         scripts=f'<link rel="stylesheet" href="{R}_site/astrographe.css">\n<script src="{R}_site/astrographe.js" defer></script>\n'))
 
 
 def piste(m, R, P, k):
@@ -796,7 +796,7 @@ AMBIANCE_JS = r"""(function () {
   };
   var v = window.ambianceVoulue();
   window.appliquerAmbiance(v[0], v[1]);
-  if (auto && auto.addEventListener) auto.addEventListener("change", function () { var w = window.ambianceVoulue(); if (w[1] === "auto") { window.appliquerAmbiance(w[0], w[1]); document.dispatchEvent(new CustomEvent("ambiance")); } });
+  if (auto && auto.addEventListener) auto.addEventListener("change", function () { var w = [H.getAttribute("data-ambiance"), H.getAttribute("data-mode-choisi")]; if (w[1] === "auto") { window.appliquerAmbiance(w[0], w[1]); document.dispatchEvent(new CustomEvent("ambiance")); } });
   var p = lire("police"), P = window.POLICES, k = 0;
   for (var j = 0; j < P.length; j++) if (P[j][0] === p) k = j;
   H.style.setProperty("--police", P[k][1]);
